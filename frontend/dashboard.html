@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krikbuzz Live Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header>
+        <h1>🏏 Krikbuzz Live</h1>
+        <div>
+            <span id="userName">Loading...</span>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>Welcome to Krikbuzz Live!</h2>
+            <p>Your Live Cricket Match Centre</p>
+        </section>
+
+        <section class="score-card">
+            <span class="live">● LIVE SIMULATION</span>
+            <h2>Demo Cricket Match</h2>
+            <div class="score">
+                <span id="runs">0</span>
+                /
+                <span id="wickets">0</span>
+            </div>
+            <p>Overs: <span id="overs">0.0</span></p>
+            <h3>Recent Deliveries</h3>
+            <div id="recentBalls">Waiting for deliveries...</div>
+        </section>
+        <section class="prediction-card">
+    <h2>🏆 Match Prediction</h2>
+    <p>Who will win the match?</p>
+
+    <button id="indiaBtn">India</button>
+    <button id="australiaBtn">Australia</button>
+
+    <button id="submitPrediction">Submit Prediction</button>
+    <p id="predictionMessage"></p>
+</section>
+
+<section class="leaderboard-card">
+    <h2>🥇 Leaderboard</h2>
+    <div id="leaderboard">Loading leaderboard...</div>
+</section>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
+

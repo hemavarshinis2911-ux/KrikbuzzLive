@@ -1,0 +1,69 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #071525;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #10263a;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    color: #35d07f;
+}
+
+button {
+    padding: 11px 18px;
+    background: #19a765;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.welcome {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.score-card {
+    background: #10263a;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.live {
+    color: #35d07f;
+    font-weight: bold;
+}
+
+.score {
+    font-size: 55px;
+    font-weight: bold;
+    color: #35d07f;
+    margin: 20px;
+}
+
+#recentBalls {
+    margin-top: 15px;
+    font-size: 20px;
+}
