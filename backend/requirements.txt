@@ -1,6 +1,6 @@
 fastapi
 uvicorn[standard]
-sqlalchemy
+pydantic[email]
+email-validator
 python-dotenv
 websockets
-email-validator
