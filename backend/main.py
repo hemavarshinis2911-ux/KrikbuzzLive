@@ -445,9 +445,18 @@ class AskRequest(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Load the database only. Ball creation is restricted to the admin API.
     initialize_database()
-    yield
+
+    simulator_task = asyncio.create_task(ball_simulator())
+
+    try:
+        yield
+    finally:
+        simulator_task.cancel()
+        try:
+            await simulator_task
+        except asyncio.CancelledError:
+            pass
 
 
 # IMPORTANT: Create the FastAPI app before declaring any @app routes.
