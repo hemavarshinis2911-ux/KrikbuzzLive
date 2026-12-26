@@ -720,11 +720,15 @@ async def send_chat(
 
     try:
         allowed = await asyncio.to_thread(moderate_message, data.text)
-    except Exception:
-        raise HTTPException(
-            status_code=503,
-            detail="AI moderation unavailable; message was not sent",
-        )
+    except Exception as exc:
+    print(
+        f"AI MODERATION ERROR: {type(exc).__name__}: {exc}",
+        flush=True
+    )
+    raise HTTPException(
+        status_code=503,
+        detail="AI moderation unavailable; message was not sent",
+    )
     if not allowed:
         raise HTTPException(status_code=422, detail="Message blocked by moderation")
 
