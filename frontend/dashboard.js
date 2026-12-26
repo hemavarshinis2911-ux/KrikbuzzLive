@@ -1,5 +1,5 @@
 
-const API = "http://127.0.0.1:8001";
+const API = "https://krikbuzzlive-0ll1.onrender.com";
 const token = sessionStorage.getItem("access_token");
 
 if (!token) {
@@ -110,7 +110,7 @@ async function loadInitialBalls() {
 
 function connectLiveScore() {
     const ws = new WebSocket(
-        `ws://127.0.0.1:8001/ws?matchId=demo&since=${latestSeq}`
+        wss://krikbuzzlive-0ll1.onrender.com/ws?matchId=demo&since=${latestSeq}`
     );
 
     ws.onmessage = (event) => {
