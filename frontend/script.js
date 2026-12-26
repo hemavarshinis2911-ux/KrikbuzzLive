@@ -1,5 +1,5 @@
 
-const API = "http://127.0.0.1:8001";
+const API = "https://krikbuzzlive-0ll1.onrender.com";
 
 function showLogin() {
     document.getElementById("loginForm").classList.remove("hidden");
