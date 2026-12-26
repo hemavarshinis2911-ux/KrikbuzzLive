@@ -652,7 +652,7 @@ def submit_prediction(
         raise HTTPException(status_code=400, detail="Invalid bucket")
 
     legal = get_legal_balls(1)
-    current_over = (legal + 5) // 6
+    current_over = legal // 6
 
     if data.over != current_over:
         raise HTTPException(
