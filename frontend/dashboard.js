@@ -54,7 +54,7 @@ let dashboardStarted = false;
 
 function updateScoreboard(data) {
     if (runsElement) {
-        runsElement.textContent = data.runs ?? data.total_runs ?? 0;
+      runsElement.textContent = data.total_runs ?? data.runs ?? 0;
     }
 
     if (wicketsElement) {
