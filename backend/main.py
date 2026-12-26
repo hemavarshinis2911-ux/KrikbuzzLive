@@ -652,7 +652,7 @@ def submit_prediction(
         raise HTTPException(status_code=400, detail="Invalid bucket")
 
     legal = get_legal_balls(1)
-    current_over = legal // 6
+    current_over = (legal + 5) // 6
 
     if data.over != current_over:
         raise HTTPException(
@@ -721,14 +721,15 @@ async def send_chat(
     try:
         allowed = await asyncio.to_thread(moderate_message, data.text)
     except Exception as exc:
-    print(
-        f"AI MODERATION ERROR: {type(exc).__name__}: {exc}",
-        flush=True
-    )
-    raise HTTPException(
-        status_code=503,
-        detail="AI moderation unavailable; message was not sent",
-    )
+        print(
+            f"AI MODERATION ERROR: {type(exc).__name__}: {exc}",
+            flush=True
+        )
+        raise HTTPException(
+            status_code=503,
+            detail="AI moderation unavailable; message was not sent",
+        )
+
     if not allowed:
         raise HTTPException(status_code=422, detail="Message blocked by moderation")
 
