@@ -1,6 +1,6 @@
 
 const API = "https://krikbuzzlive-0ll1.onrender.com";
-const WS_URL = API.replace(/^http/, "ws");
+const WS_URL = "wss://krikbuzzlive-0ll1.onrender.com";
 const token = sessionStorage.getItem("access_token");
 
 if (!token) {
