@@ -110,8 +110,8 @@ async function loadInitialBalls() {
 
 function connectLiveScore() {
     const ws = new WebSocket(
-        wss://krikbuzzlive-0ll1.onrender.com/ws?matchId=demo&since=${latestSeq}`
-    );
+    `wss://krikbuzzlive-0ll1.onrender.com/ws?matchId=demo&since=${latestSeq}`
+);
 
     ws.onmessage = (event) => {
         try {
