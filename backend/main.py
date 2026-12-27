@@ -352,7 +352,7 @@ async def broadcast(message):
 
 async def ball_simulator():
     while True:
-        await asyncio.sleep(3600)
+        await asyncio.sleep(3)
         async with event_lock:
             message = create_ball()
             await broadcast(message)
