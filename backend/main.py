@@ -349,7 +349,62 @@ async def broadcast(message):
             disconnected.add(client)
     clients.difference_update(disconnected)
 
+@app.post("/api/matches/{match_id}/predictions")
+def submit_prediction(
+    match_id: str,
+    data: PredictionRequest,
+    user=Depends(get_current_user),
+):
+    if match_id != "demo":
+        raise HTTPException(status_code=404, detail="Match not found")
 
+    if data.innings != 1:
+        raise HTTPException(status_code=400, detail="Demo match currently supports innings 1 only")
+
+    if data.bucket not in {"0-5", "6-10", "11+"}:
+        raise HTTPException(status_code=400, detail="Invalid bucket")
+
+    legal = get_legal_balls(1)
+    current_over = (legal + 5) // 6
+
+    if data.over != current_over:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Prediction must be for upcoming over {current_over}"
+        )
+
+    with db() as conn:
+        try:
+            conn.execute("""
+                INSERT INTO predictions (
+                    user_id, match_id, innings, over_number, bucket
+                ) VALUES (?, ?, ?, ?, ?)
+            """, (user["id"], match_id, data.innings, data.over, data.bucket))
+        except sqlite3.IntegrityError:
+            raise HTTPException(status_code=409, detail="You already predicted for this over")
+
+    return {"message": "Prediction submitted successfully"}
+
+
+@app.get("/api/matches/{match_id}/leaderboard")
+def get_leaderboard(match_id: str):
+    if match_id != "demo":
+        raise HTTPException(status_code=404, detail="Match not found")
+
+    with db() as conn:
+        rows = conn.execute("""
+            SELECT users.name,
+                   COALESCE(SUM(predictions.points), 0) AS points,
+                   COUNT(predictions.id) AS predictions
+            FROM predictions
+            JOIN users ON users.id = predictions.user_id
+            WHERE predictions.match_id = ?
+            GROUP BY users.id
+            ORDER BY points DESC, predictions DESC
+            LIMIT 20
+        """, (match_id,)).fetchall()
+
+    return {"leaderboard": [dict(row) for row in rows]}
 async def ball_simulator():
     while True:
         await asyncio.sleep(3600)
