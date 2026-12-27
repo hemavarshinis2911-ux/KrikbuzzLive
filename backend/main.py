@@ -350,14 +350,21 @@ async def broadcast(message):
     clients.difference_update(disconnected)
 
 
+
 async def ball_simulator():
     while True:
         await asyncio.sleep(3)
+
         async with event_lock:
+            # Stop simulation after 50 legal overs
+            if get_legal_balls(1) >= 300:
+                print("50 overs completed. Simulation stopped.", flush=True)
+                break
+
             message = create_ball()
             await broadcast(message)
-        asyncio.create_task(generate_commentary(message))
 
+        asyncio.create_task(generate_commentary(message))
 
 # ---------------- AI HELPERS ----------------
 
